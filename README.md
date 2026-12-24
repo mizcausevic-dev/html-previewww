@@ -21,7 +21,8 @@
 - Sort by date, name, size or folder; filter by name, title or page text
 - Large preview with desktop, tablet and phone widths and arrow-key navigation
 - Loads local CSS, images, scripts and video that sit inside the chosen folder
-- Remembers your folder and rescans on **Refresh** or when you return to the tab
+- Rescans on **Refresh** or when you return to the tab
+- Can remember your folder and stars (off by default: **View**, then **Remember folder and stars**)
 
 It skips `node_modules`, `.git`, `dist`, `build`, `out`, `vendor` and cache folders.
 
@@ -33,11 +34,15 @@ It skips `node_modules`, `.git`, `dist`, `build`, `out`, `vendor` and cache fold
 - No server, analytics or accounts.
 - Previews run in sandboxed frames without same-origin access. Page scripts are **off** until you turn them on.
 - A Content Security Policy blocks previews from loading web resources.
-- Only turn scripts on for folders you trust. A script can still hang the tab, and this tool is not a malware scanner.
+- With scripts on, only the scripts and click handlers written in the page run. WebRTC is removed first, because browser policy does not cover it.
+- Only web file types (CSS, scripts, fonts, images, media) can be pulled into a preview.
+- Nothing is saved in the browser unless you opt in. Browser storage is shared with other pages on the same origin, so saving is unavailable on github.io.
+- Only turn scripts on for folders you trust. A script can still hang the tab, and this tool is not a malware scanner. See [SECURITY.md](SECURITY.md) for what is and is not covered.
 
 ## Limits
 - Tested in headless Chromium. Other browsers are untested.
 - Web-hosted fonts, images and libraries do not load, by design.
+- With scripts on, code that a page creates while running (added script tags, click handlers inside injected HTML, `eval`) does not run.
 - ES module imports and files fetched by scripts are not resolved.
 - Duplicates means identical contents, checked for files under 8 MB.
 - For files of 8 MB or more, scripts are detected from the first and last 1 MB only.

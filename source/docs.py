@@ -46,5 +46,6 @@ slide('Sort and filter',['Date, name, size or folder','Search names, titles and 
 slide('Folders and themes',['Collapsible folder tree with counts','One-click filters','Light and dark'],'screenshots/04-light-folder.png','Demo: click marketing, then toggle the theme.')
 slide('Built to be careful',['Sandboxed previews without same-origin access','Page scripts off until you turn them on','Web resources blocked by policy','Not a malware scanner: only enable scripts for folders you trust'],notes='Be plain about what it does not do.')
 slide('Get it',['Download index.html and open it in Chrome or Edge.','Free, MIT licensed, by Kinetic Gain LLC.','Tell us what breaks on your biggest folder.'],'screenshots/05-phone-width.png','github.com/mizcausevic-dev/html-previewww')
+P.core_properties.author=P.core_properties.last_modified_by='Kinetic Gain LLC';P.core_properties.title='HTML Previewww';P.core_properties.comments=''
 P.save(D/'demo-deck.pptx')
 subprocess.run(['soffice','--headless','--convert-to','pdf','--outdir',str(D),str(D/'demo-deck.pptx')],check=True,capture_output=True)
