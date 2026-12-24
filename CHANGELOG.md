@@ -9,6 +9,8 @@ Security release.
 - Changed: early-connection hints and nested frames are stripped from previews
 - Added: the app refuses to run inside another site's frame
 - Fixed: the View menu could open off-screen in narrow windows
+- Added: link preview card for the hosted page
+- Added: automatic code scanning of the app on every push
 
 ## 1.0.0 (2026-12-24)
 First public version.
